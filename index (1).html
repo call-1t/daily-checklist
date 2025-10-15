@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Reset Checklist</title>
+  <style>
+    body {
+      background-color: #1e1e1e;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 30px;
+    }
+    h1 {
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    #quote {
+      font-style: italic;
+      margin-bottom: 25px;
+      color: #b0b0b0;
+      text-align: center;
+      max-width: 400px;
+    }
+    .checklist {
+      background-color: #2a2a2a;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      width: 100%;
+      max-width: 400px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+      font-size: 18px;
+    }
+    input[type="checkbox"] {
+      margin-right: 10px;
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+    footer {
+      margin-top: 40px;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>My Daily Checklist</h1>
+  <div id="quote"></div>
+  <div class="checklist">
+    <div class="item"><input type="checkbox" id="read"> <label for="read">📘 Read (at least 15 min)</label></div>
+    <div class="item"><input type="checkbox" id="workout"> <label for="workout">💪 Workout / Stay active</label></div>
+    <div class="item"><input type="checkbox" id="nolust"> <label for="nolust">🧠 Avoid lust / stay focused</label></div>
+    <div class="item"><input type="checkbox" id="plan"> <label for="plan">🗓️ Plan / reflect on tomorrow</label></div>
+    <div class="item"><input type="checkbox" id="gratitude"> <label for="gratitude">🙏 Practice gratitude</label></div>
+    <div class="item"><input type="checkbox" id="learn"> <label for="learn">📈 Learn something new</label></div>
+  </div>
+  <footer>Resets daily at midnight — built for personal growth ✨</footer>
+  <script>
+    const quotes = [
+      "Small steps every day lead to big changes.",
+      "Discipline beats motivation.",
+      "Be proud of how far you've come.",
+      "Consistency creates confidence.",
+      "Focus on progress, not perfection.",
+      "Win the morning, win the day."
+    ];
+    const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+    document.getElementById("quote").innerText = randomQuote;
+    const todayKey = "checklist-" + new Date().toDateString();
+    const savedData = JSON.parse(localStorage.getItem(todayKey)) || {};
+    document.querySelectorAll("input[type='checkbox']").forEach(checkbox => {
+      checkbox.checked = savedData[checkbox.id] || false;
+      checkbox.addEventListener("change", () => {
+        savedData[checkbox.id] = checkbox.checked;
+        localStorage.setItem(todayKey, JSON.stringify(savedData));
+      });
+    });
+    Object.keys(localStorage).forEach(key => {
+      if (key.startsWith("checklist-") && key !== todayKey) {
+        localStorage.removeItem(key);
+      }
+    });
+  </script>
+</body>
+</html>
